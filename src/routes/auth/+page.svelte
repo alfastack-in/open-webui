@@ -301,6 +301,7 @@
 											/>
 										</div>
 									</div>
+									
 								{/if}
 								<div class="mt-5">
 									{#if $config?.features.enable_login_form || $config?.features.enable_ldap}
@@ -330,7 +331,7 @@
 														: $i18n.t('Already have an account?')}
 
 													<button
-														class=" font-medium underline"
+														class="font-medium underline"
 														type="button"
 														on:click={() => {
 															if (mode === 'signin') {
@@ -348,6 +349,50 @@
 									{/if}
 								</div>
 							</form>
+
+							<!-- it will render the signin or signup function based on the user auth mode -->
+
+							<div class="mt-6">
+								{#if mode === 'signin'}
+									<button
+										class="flex items-center justify-center gap-2 
+												bg-green-500 hover:bg-green-600 
+												dark:bg-green-600 dark:hover:bg-green-700 
+												text-white font-semibold 
+												rounded-xl w-48 h-12 shadow-lg 
+												transition-all duration-300 ease-in-out group"
+									>
+										<svg
+											class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform"
+											fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path>
+										</svg>
+
+										<span>Sign in with Frappe</span>
+									</button>
+								{:else}
+									<button
+										class="flex items-center justify-center gap-2 
+												bg-green-500 hover:bg-green-600 
+												dark:bg-green-600 dark:hover:bg-green-700 
+												text-white font-semibold 
+												rounded-xl w-48 h-12 shadow-lg 
+												transition-all duration-300 ease-in-out group"
+									>
+										<svg
+											class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform"
+											fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path>
+										</svg>
+
+										<span>Sign up with Frappe</span>
+									</button>
+								{/if}
+							</div>
 
 							{#if Object.keys($config?.oauth?.providers ?? {}).length > 0}
 								<div class="inline-flex items-center justify-center w-full">
